@@ -130,6 +130,10 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, () => {
   console.log(`Server listening on http://localhost:${PORT}`);
+
+  if (process.send) {
+    process.send({ type: "worker:ready" });
+  }
 });
 
 export default server;

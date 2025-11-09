@@ -13,6 +13,7 @@
     "build": "tsc -p .",
     "start:dev": "nodemon src/server.ts",
     "start:prod": "npm run build && node dist/server.js",
+    "start:multi": "cross-env nodemon src/cluster.ts",
     "test": "jest --runInBand"
   },
   "devDependencies": {
@@ -20,6 +21,7 @@
     "@types/uuid": "^10.0.0",
     "@typescript-eslint/eslint-plugin": "^8.46.3",
     "@typescript-eslint/parser": "^8.46.3",
+    "cross-env": "^10.1.0",
     "dotenv": "^17.2.3",
     "jest": "^30.2.0",
     "nodemon": "^3.1.10",
