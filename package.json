@@ -8,7 +8,6 @@
   },
   "license": "ISC",
   "author": "Iuliia Stetskaia <juliastetskaya@gmail.com>",
-  "type": "commonjs",
   "main": "index.ts",
   "scripts": {
     "build": "tsc -p .",

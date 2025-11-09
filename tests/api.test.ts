@@ -44,7 +44,7 @@ function req(path: string, opts: { method?: string; body?: any } = {}) {
 beforeAll(async () => await db.clear());
 afterAll(async () => server.close());
 
-describe("CRUD API scenarios", () => {
+describe("CRUD API main scenario", () => {
   test("GET /api/users initially empty", async () => {
     const res = await req("/api/users");
     expect(res.status).toBe(200);
@@ -87,5 +87,46 @@ describe("CRUD API scenarios", () => {
   test("GET /api/users/{id} after delete -> 404", async () => {
     const res = await req(`/api/users/${createdId}`);
     expect(res.status).toBe(404);
+  });
+});
+
+describe("Edge cases", () => {
+  test("GET with invalid UUID returns 400", async () => {
+    const res = await req("/api/users/invalid-uuid");
+    expect(res.status).toBe(400);
+    expect(res.body.message).toBeDefined();
+  });
+
+  test("POST with missing required fields returns 400", async () => {
+    const res = await req("/api/users", {
+      method: "POST",
+      body: { username: "Bob" },
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.message).toBeDefined();
+  });
+
+  test("PUT non-existing user returns 404", async () => {
+    const fakeId = "3bb0d708-cde5-48e0-9d1c-01f30e17e447";
+    const res = await req(`/api/users/${fakeId}`, {
+      method: "PUT",
+      body: { age: 40 },
+    });
+    expect(res.status).toBe(404);
+  });
+
+  test("DELETE non-existing user returns 404", async () => {
+    const fakeId = "3bb0d708-cde5-48e0-9d1c-01f30e17e447";
+    const res = await req(`/api/users/${fakeId}`, { method: "DELETE" });
+    expect(res.status).toBe(404);
+  });
+
+  test("POST with hobbies not array returns 400", async () => {
+    const res = await req("/api/users", {
+      method: "POST",
+      body: { username: "Eve", age: 25, hobbies: "not-array" },
+    });
+    expect(res.status).toBe(400);
+    expect(res.body.message).toBeDefined();
   });
 });
