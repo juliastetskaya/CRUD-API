@@ -11,14 +11,20 @@
   "type": "commonjs",
   "main": "index.ts",
   "scripts": {
-    "start:dev": "nodemon src/index.ts",
+    "build": "tsc -p .",
+    "start:dev": "nodemon src/server.ts",
+    "start:prod": "npm run build && node dist/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.46.3",
     "@typescript-eslint/parser": "^8.46.3",
+    "dotenv": "^17.2.3",
     "nodemon": "^3.1.10",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "uuid": "^13.0.0"
   }
 }
