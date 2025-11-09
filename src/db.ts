@@ -50,4 +50,8 @@ export const db = {
   async delete(id: string): Promise<boolean> {
     return store.delete(id);
   },
+
+  async clear(): Promise<void> {
+    store.clear();
+  },
 };
